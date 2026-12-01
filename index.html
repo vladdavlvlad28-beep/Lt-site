@@ -611,48 +611,37 @@
       .hero-visual { gap: 16px; }
       .service-card.featured { padding: 24px 20px; }
     }
-        /* ===== СТРАХОВКА ДЛЯ МОБИЛЬНЫХ ===== */
+    /* ===== ЖЕСТКАЯ ФИКСАЦИЯ ДЛЯ МОБИЛЬНЫХ ===== */
     html, body {
-      max-width: 100vw;
-      overflow-x: hidden;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      position: relative;
     }
 
-    @media (max-width: 767px) {
-      .hero-grid,
-      .quote-grid,
-      .services-grid,
-      .features-timeline,
-      .contacts-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        width: 100%;
+    /* Принудительно включаем мобильную версию на экранах до 768px */
+    @media screen and (max-width: 768px) {
+      /* Отключаем любые Grid-сетки и переводим всё в один столбец */
+      .hero-grid, .quote-grid, .services-grid, .contacts-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 20px !important;
       }
 
-      .header-cta {
-        display: none !important;
-      }
-
+      /* Отключаем горизонтальные скроллы у блоков */
       .container {
-        padding-left: 16px;
-        padding-right: 16px;
-        width: 100%;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 16px !important;
+        box-sizing: border-box !important;
       }
 
-      .hero-photo,
-      .quote-photo,
-      .about-photo,
-      .contacts-photo,
-      .service-featured-photo {
-        width: 100%;
-        min-height: 200px;
-      }
-      
-      .contacts-grid > div, 
-      .features-timeline > div {
-        width: 100%;
+      /* Все картинки и карточки — строго по ширине экрана */
+      .hero-visual, .hero-photo, .hero-card, .service-card, 
+      .contacts-panel, .quote-photo, .about-photo {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
       }
     }
   </style>
