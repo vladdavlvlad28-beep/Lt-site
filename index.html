@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
   <meta name="description" content="Салон красоты Lt — парикмахерские услуги. Элегантность и индивидуальный подход.">
   <title>Салон красоты Lt — элегантность в каждой детали</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -967,6 +967,21 @@
   <script type="text/javascript" src="https://w2883645.yclients.ru/widgetJS" charset="UTF-8"></script>
 
   <script>
+    // Принудительный фикс для встроенных браузеров (Telegram, VK и т.д.)
+(function fixMobileViewport() {
+  // Если ширина экрана меньше 768px и браузер явно не мобильный (или WebView)
+  if (window.innerWidth <= 768) {
+    let viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+      viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+    } else {
+      viewport = document.createElement('meta');
+      viewport.name = 'viewport';
+      viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+      document.head.appendChild(viewport);
+    }
+  }
+})();
     (function() {
       'use strict';
 
